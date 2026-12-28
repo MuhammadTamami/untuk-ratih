@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Ratih 🌻</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(#1d3461,#3f6c9e) fixed;color:#3b2a12;font-family:Lora,Georgia,serif;overflow-x:hidden}
+#depan{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px 20px 160px;position:relative;z-index:2}
+h1,h2{font-family:Caveat,"Segoe Script",cursive}
+#amplop{width:min(340px,88vw);aspect-ratio:3/2;position:relative;border:0;background:#e9b94f;border-radius:8px;cursor:pointer;perspective:900px;animation:goyang 3s ease-in-out infinite;box-shadow:0 20px 40px #0006}
+#amplop:focus-visible{outline:4px solid #fff;outline-offset:6px}
+.tutup,.lipat,.surat{position:absolute;inset:0;display:block}
+.lipat{background:#f4cc6a;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3;border-radius:8px}
+.tutup{background:#dca63a;clip-path:polygon(0 0,100% 0,50% 58%);z-index:4;transform-origin:top;transition:transform .7s,z-index 0s .35s}
+.surat{inset:10px 16px;background:#fffdf4;z-index:2;transition:transform .8s .6s}
+.nama{position:absolute;z-index:5;left:0;right:0;bottom:12%;font:700 2rem Caveat,cursive;color:#5a3a0a}
+.segel{position:absolute;z-index:6;left:50%;top:52%;translate:-50% -50%;font-size:2.6rem;transition:opacity .3s}
+.buka{animation:none!important}
+.buka .tutup{transform:rotateX(180deg);z-index:1}
+.buka .surat{transform:translateY(-60%)}
+.buka .segel{opacity:0}
+.petunjuk{color:#fff;font-style:italic}
+#isi{display:none;position:relative;z-index:2;max-width:600px;margin:auto;padding:40px 18px 220px}
+article{background:#fffdf4;border-radius:6px;padding:34px 26px;box-shadow:0 20px 50px #0006}
+h2{font-size:2.6rem;margin-bottom:12px}
+p{line-height:1.85;margin-bottom:18px;opacity:0;transform:translateY(16px);transition:1s}
+p.muncul{opacity:1;transform:none}
+.akhir{font:700 1.9rem Caveat,cursive;text-align:right;line-height:1.3}
+#kejutan{display:block;margin:28px auto 0;padding:13px 26px;border:0;border-radius:40px;background:#ffc21c;font:700 1.5rem Caveat,cursive;color:#3b2a12;cursor:pointer}
+#taman{position:fixed;bottom:0;left:0;right:0;height:210px;z-index:1;pointer-events:none}
+.bunga{position:absolute;bottom:-5px;width:100px;transform-origin:bottom center;animation:ayun 4s ease-in-out infinite alternate}
+.bunga svg{display:block;width:100%;animation:tumbuh 1.8s both;transform-origin:bottom}
+.jatuh{position:fixed;top:-50px;z-index:3;pointer-events:none;animation:jatuh linear forwards}
+@keyframes goyang{50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes ayun{from{rotate:-5deg}to{rotate:5deg}}
+@keyframes tumbuh{from{transform:scale(0)}}
+@keyframes jatuh{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<main id="depan">
+  <button id="amplop" aria-label="Buka amplop untuk Ratih">
+    <span class="surat"></span><span class="lipat"></span><span class="tutup"></span>
+    <span class="segel">🌻</span><span class="nama">Untuk Ratih</span>
+  </button>
+  <div class="petunjuk">Ketuk amplopnya, ya</div>
+</main>
+
+<section id="isi">
+<article>
+  <h2>Ratih sayang,</h2>
+  <p>Ada satu hal yang sering aku pikirkan diam-diam: dari sekian banyak orang di dunia ini, kok bisa ya aku seberuntung ini dapetin kamu?</p>
+  <p>Kamu itu berharga. Bukan karena apa yang kamu lakukan buat aku, bukan karena kamu harus selalu kuat atau selalu ceria. Kamu berharga karena kamu adalah kamu.</p>
+  <p>Aku suka caramu peduli, bahkan ke hal-hal kecil yang sering dilewatkan orang. Aku suka senyummu, yang bisa bikin hariku yang berantakan terasa baik-baik saja. Aku suka caramu bertahan, walaupun aku tahu nggak semua harimu mudah.</p>
+  <p>Kamu seperti bunga matahari. Hangat, cerah, dan tanpa kamu sadari, membuat orang di dekatmu ikut merasa hidup. Bedanya, bunga matahari mencari cahaya, sedangkan buat aku, kamulah cahayanya.</p>
+  <p>Kalau suatu hari kamu merasa kurang cantik, kurang baik, atau kurang cukup, tolong baca ini lagi. Di mataku kamu nggak pernah kurang. Kamu nggak perlu jadi sempurna untuk disayangi.</p>
+  <p>Makasih sudah hadir, sudah mau mendengar ceritaku, sudah sabar sama kurangku. Aku belum tentu selalu pandai menunjukkannya, tapi aku sungguh bersyukur punya kamu.</p>
+  <p>Aku mau terus ada di sampingmu, waktu kamu tertawa maupun waktu kamu capek dan cuma butuh ditemani.</p>
+  <p class="akhir">Aku sayang kamu, Ratih.<br>Dari orang yang paling beruntung 🌻</p>
+  <button id="kejutan">Tekan kalau kamu tersenyum</button>
+</article>
+</section>
+<div id="taman" aria-hidden="true"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let kelopak='';
+for(let i=0;i<16;i++) kelopak+=`<ellipse cx="50" cy="24" rx="7" ry="22" fill="${i%2?'#ffb000':'#ffd233'}" transform="rotate(${i*22.5} 50 50)"/>`;
+const bunga=`<svg viewBox="0 0 100 190"><path d="M50 60Q42 125 50 190" stroke="#3f7d34" stroke-width="6" fill="none"/><path d="M47 135Q10 100 8 135Q25 158 47 135M48 112Q88 78 93 112Q75 136 48 112" fill="#58a044"/>${kelopak}<circle cx="50" cy="50" r="18" fill="#6b3b12"/><circle cx="50" cy="50" r="12" fill="none" stroke="#a5662a" stroke-width="3" stroke-dasharray="2 4"/></svg>`;
+for(let i=0;i<9;i++){
+  const d=document.createElement('div');
+  d.className='bunga';
+  d.style.cssText=`left:calc(${i*12.5}% - 40px);width:${i%2?75:105}px;animation-delay:-${i*.7}s`;
+  d.innerHTML=bunga;
+  d.firstChild.style.animationDelay=i*.15+'s';
+  $('#taman').append(d);
+}
+function hujan(n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement('span');
+    e.className='jatuh';
+    e.textContent=['🌻','💛','✨','🌼'][i%4];
+    e.style.cssText=`left:${Math.random()*95}vw;font-size:${16+Math.random()*20}px;animation-duration:${4+Math.random()*5}s;animation-delay:${Math.random()*3}s`;
+    e.onanimationend=()=>e.remove();
+    document.body.append(e);
+  }
+}
+$('#amplop').onclick=function(){
+  this.classList.add('buka');
+  this.disabled=true;
+  hujan(40);
+  setTimeout(()=>{
+    $('#depan').style.display='none';
+    $('#isi').style.display='block';
+    scrollTo(0,0);
+    document.querySelectorAll('#isi p').forEach((p,i)=>setTimeout(()=>p.classList.add('muncul'),300+i*1100));
+  },1900);
+};
+$('#kejutan').onclick=function(){hujan(80);this.textContent='Senyummu favoritku 💛'};
+</script>
+</body>
+</html>
